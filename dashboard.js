@@ -120,12 +120,19 @@ function render() {
   meter.setAttribute('aria-valuenow', String(tickets.length))
   meter.firstElementChild.style.width = (100 * tickets.length / info.capacity) + '%'
   get('issue').disabled = tickets.length >= info.capacity
+  const ingresos = tickets.filter(t => t.checkedIn).length
+  const pendientes = tickets.length - ingresos
+  const porcentaje = tickets.length ? Math.round(100 * ingresos / tickets.length) : 0
+  get('porcentaje').textContent = porcentaje + '% de asistencia'
+  get('pendientes').textContent = !tickets.length ? 'Sin entradas emitidas'
+    : pendientes === 0 ? 'Todos ingresaron'
+    : pendientes === 1 ? '1 ingreso pendiente' : pendientes + ' ingresos pendientes'
   const stats = get('stats')
   stats.replaceChildren()
   for (const [key, name, count] of [
     ['ticket', 'Entradas emitidas', tickets.length],
     ['person', 'Cupos libres', info.capacity - tickets.length],
-    ['ok', 'Ingresos', tickets.filter(t => t.checkedIn).length]
+    ['ok', 'Ingresos', ingresos]
   ]) {
     const item = el('div', 'stat ' + key)
     const value = el('div')

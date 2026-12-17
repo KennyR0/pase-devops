@@ -69,6 +69,8 @@ small {font-size:.83rem;color:var(--muted);font-weight:450}
 .glass {border-color:#ffffff70;background:#28275c60;min-height:36px;padding:7px 13px}
 .glass:hover:not(:disabled) {background:#ffffff30}
 #capacity {margin:22px 0 8px;font-weight:500;font-size:.86rem}
+.asistencia {display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:.9rem}
+.asistencia strong {background:#96f5df;color:#143542;padding:5px 12px;border-radius:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
 .meter {width:min(100%,320px);height:6px;background:#ffffff38;border-radius:10px}
 .meter div {border-radius:inherit;height:100%;background:#64eed1;transition:width .3s}
 #stats {display:grid;grid-template-columns:repeat(3,1fr);padding:22px 0;border-bottom:1px solid var(--line)}
